@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- [Install a telnet server on the phone](../telnetOverUsb/README.md), in order to run applications.
+- [Install an SSH server on the phone](https://github.com/fredericGette/wp81sshd), in order to run applications.
 
 
 ## Windows Performance Recorder

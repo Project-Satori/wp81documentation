@@ -21,7 +21,7 @@ They need some programs on the phone that aren't in the phone image. Normally `U
 | `PowerTools\` | `PwTools.exe` (the PC application), `Components\` (Performance Monitor, Performance Recorder, Application Verifier), `Support\pdh.dll` (modified PDH used by the Performance Monitor), `Support\ARM\WpToolsSvc.exe` and `WpWpr.exe` (copied to the phone automatically) |
 | `UpdatePack\` | `UpdatePack.exe` (installer of the phone packages) and `Support\ARM\DuTrigger.exe` |
 
-- For the manual installation only: a command prompt on the phone that can run `reg import` and write to `C:\Windows\System32`, see [Telnet over USB](../telnetOverUsb/README.md).
+- For the manual installation only: a command prompt on the phone that can run `reg import` and write to `C:\Windows\System32`, for example an [SSH server on the phone](https://github.com/fredericGette/wp81sshd).
 
 ## 1. Install the phone packages
 

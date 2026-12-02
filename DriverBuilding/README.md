@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- [Install a telnet server on the phone](../telnetOverUsb/README.md), in order to configure and start/stop the kernel driver.
+- [Install an SSH server on the phone](https://github.com/fredericGette/wp81sshd), in order to configure and start/stop the kernel driver.
 - Visual Studio 2015
 - Windows Driver Kit.
 - Windows Phone Driver Kit. 
@@ -72,7 +72,7 @@ Copy the .sys file in the shared folder of the phone: `C:\Data\USERS\Public\Docu
 > [!NOTE]
 > When you connect your phone with a USB cable, this folder is visible in the Explorer of your computer. And in the phone, this folder is mounted in `C:\Data\USERS\Public\Documents` 
 
-_The rest of the process must be executed on the phone within a telnet session._  
+_The rest of the process must be executed on the phone within an SSH session._  
 
 Configure the driver in the registry by using the sc.exe command:  
 ```

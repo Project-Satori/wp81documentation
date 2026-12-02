@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- [Install a telnet server on the phone](../telnetOverUsb/README.md), in order to run application.
+- [Install an SSH server on the phone](https://github.com/fredericGette/wp81sshd), in order to run application.
 - Visual Studio 2015 with the Windows Phone SDK.
   ![visualStudio](Capture00.PNG)
 

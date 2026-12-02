@@ -2,7 +2,7 @@
 
 ## Requirements
 
-- [Install a telnet server on the phone](https://github.com/fredericGette/wp81documentation/tree/main/telnetOverUsb#readme), in order to run the application.
+- [Install an SSH server on the phone](https://github.com/fredericGette/wp81sshd), in order to run the application.
 - [LLVM](https://releases.llvm.org/) (tested with LLVM 19), installed in `C:\Program Files\LLVM\`.  
   Make sure `clang-cl.exe` and `lld-link.exe` are present in `C:\Program Files\LLVM\bin\`.
 - [CMake](https://cmake.org/download/) 3.20 or later.

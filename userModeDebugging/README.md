@@ -2,12 +2,12 @@
 
 ## Requirements
 
-- [Install a telnet server on the phone](../telnetOverUsb/README.md), in order to run the process server.
+- [Install an SSH server on the phone](https://github.com/fredericGette/wp81sshd), in order to run the process server.
 
 ## Install the process server on the phone
 
 Copy the file [mwdbgsrv.exe](mwdbgsrv.exe) into the folder C:\Windows\System32 of your phone.  
-To do that, copy the file into the shared folder of your phone, then move the file to the correct folder by using a telnet session.  
+To do that, copy the file into the shared folder of your phone, then move the file to the correct folder by using an SSH session.  
 
 ## Forward the port 8888 from the phone to the computer
 

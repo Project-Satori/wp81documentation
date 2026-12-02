@@ -5,7 +5,7 @@ using the same toolchain as the [console application](https://github.com/frederi
 
 ## Requirements
 
-- [Install a telnet server on the phone](https://github.com/fredericGette/wp81documentation/tree/main/telnetOverUsb#readme), in order to install and start the driver.
+- [Install an SSH server on the phone](https://github.com/fredericGette/wp81sshd), in order to install and start the driver.
 - [LLVM](https://releases.llvm.org/) (tested with LLVM 22), installed in `C:\Program Files\LLVM\`.  
   Make sure `clang-cl.exe` and `lld-link.exe` are present in `C:\Program Files\LLVM\bin\`.
 - [CMake](https://cmake.org/download/) 3.20 or later.
@@ -281,7 +281,7 @@ Copy `build\MyDriver.sys` to the shared folder of the phone: `C:\Data\USERS\Publ
 
 > When you connect your phone with a USB cable, this folder is visible in Windows Explorer on your computer.
 
-Then, from a telnet session on the phone:
+Then, from an [SSH session](https://github.com/fredericGette/wp81sshd) on the phone:
 
 1. Copy the driver to the drivers folder:
    ```
