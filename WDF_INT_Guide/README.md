@@ -1,7 +1,4 @@
 # KMDF interrupt lifecycle: 
-
-why the ISR cannot enter during EvtDevicePrepareHardware
-
 ## Summary
 
 - A `WDFINTERRUPT` object being created, or its resource being visible, does **not** mean the interrupt is connected.
@@ -39,11 +36,12 @@ EvtDeviceD0Exit
 Originally, the 'evtInterruptEnable' is a callback to enable device-side interrupt (like register-cfg). The common misuse lies that regarding 'CreateInterrupt' as the ISR/CALLBACKS are linked to real FIQ/EXTI.
 
 
-It's of responsible by D0/Power, or you call the 'WDFInterruptEnable' explicitly. **So please don't write any codes depending ISR on 'PrepareHardware'**.
+It's of responsible by D0/Power, or you call the 'WDFInterruptEnable' explicitly. **So please don't write any codes depending ISR on 'PrepareHardware/D0Entry'**.
 
 <img width="968" height="327" alt="image" src="https://github.com/user-attachments/assets/867a4b66-be12-45ce-8d2b-83ac1c1eff53" />
 
 ## Sample
+ISR become valid after the EvtDevicePrepareHardware & EvtDeviceD0Entry returns.
 ```c
 2: kd> gu
 oemTouch: // PrepareHardware 
@@ -55,7 +53,7 @@ Wdf01000!FxPkgPnp::PnpPrepareHardware+0x8a:
 Wdf01000!FxPkgPnp::PnpEventHardwareAvailable+0x2a:
 84d1c7ba 2800     cmp         r0,#0
 
-// WPF D0
+// WPF D0 ends here
 2: kd> gu
 oemTouch: // D0Entry
 9259c200 4605     mov         r5,r0
