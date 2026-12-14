@@ -43,6 +43,13 @@ However, once KD is disabled or disconnected, normal driver signature enforcemen
 > Even with "testsigning" activated by `bcdedit.exe` or with [CMD.Injector](https://github.com/fadilfadz01/CMD.Injector_WP8), you must sign your driver. Test signing does not mean that unsigned drivers are accepted.
 >
 > The phone must be unlocked by a version 2.9+ of [WPInternals](https://github.com/ReneLergner/WPinternals) to be able to activate the "testsigning" in the BCD registry.
+```cmd
+> sc start xxxDRIVER
+[SC] StartService FAILED 577:
+
+Windows cannot verify the digital signature for this file. A recent hardware or software change might have installed a file that is signed incorrectly or damaged,
+or that might be malicious software from an unknown source.
+```
 
 Open a Command Prompt in the folder containing your unsigned `.sys`.
 
