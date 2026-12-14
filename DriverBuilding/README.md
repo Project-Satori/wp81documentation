@@ -35,36 +35,68 @@ link.exe  /VERSION:"6.3" /INCREMENTAL:NO /LIBPATH:"C:\Program Files (x86)\Window
 
 ## Signing on the computer
 
-Even with "testsigning" activated by bcdedit.exe or with [CMD.Injector](https://github.com/fadilfadz01/CMD.Injector_WP8), you must sign your driver. Otherwise Windows Phone refuses to start it.  
+While KD is active and attached, Windows may relax its normal driver signature checks. This means an unsigned driver may be loaded successfully during kernel debugging.
+
+However, once KD is disabled or disconnected, normal driver signature enforcement applies again. **You must sign your driver, either directly in the `.sys` file or through a `.cat` catalog file.** Otherwise, Windows Phone refuses to start it.
 
 > [!NOTE]
-> The phone must be unlocked by a version 2.9+ of [WPinternals](https://github.com/ReneLergner/WPinternals) to be able to activate the "testsigning" in the BCD registry.    
+> Even with "testsigning" activated by `bcdedit.exe` or with [CMD.Injector](https://github.com/fadilfadz01/CMD.Injector_WP8), you must sign your driver. Test signing does not mean that unsigned drivers are accepted.
+>
+> The phone must be unlocked by a version 2.9+ of [WPInternals](https://github.com/ReneLergner/WPinternals) to be able to activate the "testsigning" in the BCD registry.
 
-Open a Command Prompt in the folder containing your unsigned .sys  
+Open a Command Prompt in the folder containing your unsigned `.sys`.
 
-Execute step 1 and 2 only once in your environment. Only step 3 must be executed each time you build the driver.  
+Execute step 1 and 2 only once in your environment. Only the signing step must be executed each time you build the driver.
 
-1.Create a self-signed Certificate:  
-```
+### 1. Create a self-signed Certificate
+
+```bat
 "C:\Program Files (x86)\Windows Kits\8.1\bin\x64\makecert.exe" -r -pe -a sha256 -len 2048 -ss PrivateCertStore -n "CN=Wp81TestSigning" -eku 1.3.6.1.5.5.7.3.3 Wp81TestSigning.cer
 ```
 
-> [!NOTE]
-> Extended Key Usage `1.3.6.1.5.5.7.3.3` is the OID (Object Identifier) for Code Signing.
+### 2. Trust the certificate by adding it to Root to make the chain valid
 
-2. Trust the certificate by adding it to Root to makes the chain valid:  
-```
+```bat
 "C:\Program Files (x86)\Windows Kits\8.1\bin\x64\certmgr.exe" /add Wp81TestSigning.cer /s /r localMachine root
 ```
 
-3. Sign the driver:  
-```
+### 3. Sign the driver
+
+There are two ways to sign the driver. Choose either one depending on your deployment method.
+
+#### Option A: Embedded signature (`.sys`)
+
+Sign the driver directly:
+
+```bat
 "C:\Program Files (x86)\Windows Kits\8.1\bin\x86\signtool.exe" sign /v /fd sha256 /s PrivateCertStore /n Wp81TestSigning MyDriver.sys
 ```
 
+#### Option B: Catalog signature (`.cat`)
+
+Instead of embedding a signature in the `.sys`, you can sign a catalog file (`.cat`) containing the driver's hash.
+
+First, generate the catalog file for your driver package using `Inf2Cat`. Make sure the catalog includes the exact `.sys` file you intend to deploy.
+
+Then sign the catalog:
+
+```bat
+"C:\Program Files (x86)\Windows Kits\8.1\bin\x86\signtool.exe" sign /v /fd sha256 /s PrivateCertStore /n Wp81TestSigning MyDriver.cat
+```
+
+The `.sys` file does not need an embedded signature when it is covered by a valid and trusted catalog. The catalog must be available to Windows Phone during driver installation and verification.
+
 > [!NOTE]
-> Instead of `makecert.exe` and `certmgr.exe` you can use `New-SelfSignedCertificate` in Powershell and Windows 10:  
-> `New-SelfSignedCertificate -Subject "CN=Wp81TestSigning" -Type CodeSigningCert -KeyAlgorithm RSA -KeyLength 2048 -HashAlgorithm SHA256 -CertStoreLocation Cert:\CurrentUser\My`
+> The catalog signature only covers files whose hashes are included in the catalog. Rebuild and regenerate the catalog whenever the driver binary changes.
+
+> [!NOTE]
+> Extended Key Usage `1.3.6.1.5.5.7.3.3` is the OID (Object Identifier) for Code Signing.
+>
+> Instead of `makecert.exe` and `certmgr.exe`, you can use `New-SelfSignedCertificate` in PowerShell on Windows 10:
+>
+> ```powershell
+> New-SelfSignedCertificate -Subject "CN=Wp81TestSigning" -Type CodeSigningCert -KeyAlgorithm RSA -KeyLength 2048 -HashAlgorithm SHA256 -CertStoreLocation Cert:\CurrentUser\My
+> ```
 
 ## Deploy and start the driver on the phone
 
