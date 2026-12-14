@@ -122,12 +122,7 @@ sc create myDriver type= kernel binPath= C:\Data\USERS\Public\Documents\driver.s
 
 You can directly start the driver:  
 ```
-sc start myDriver
-```
-
-...and stop it when you want:  
-```
-sc stop myDriver
+sc [start/stop] myDriver
 ```
 
 ### WDF driver
