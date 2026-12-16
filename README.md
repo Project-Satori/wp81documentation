@@ -21,6 +21,12 @@ Various documentation about Windows Phone 8.1
 [Kernel driver creation](DriverBuilding/README.md)  
 [Kernel driver creation with vscode](DriverBuilding/vscode/README.md)
 
+[WDF_INT_Guide](WDF_INT_Guide/README.md)
+
+[WDK_MemCon](WDK_MemCon/README.md)
+
+[Enter UMS mode](UMS_mode_guide/README.md)
+
 [Kernel driver reverse engineering](DriverReverseEngineering/README.md)
 
 [Performances](Performances/README.md)
